@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 public class ShopManagerScript : MonoBehaviour
 {
-    public int[,] ShopItems = new int[5,5];
+    // Indexes 1-5 are used below, so the array needs size 6 (0-5).
+    public int[,] ShopItems = new int[6,6];
     public float coins;
     public Text CoinsTXT;
 
@@ -35,6 +36,12 @@ public class ShopManagerScript : MonoBehaviour
         ShopItems[3, 5] = 0;
     }
 
+
+    public void AddCoins(float amount)
+    {
+        coins += amount;
+        if (CoinsTXT != null) CoinsTXT.text = "Coins:" + coins.ToString();
+    }
 
     public void Buy()
     {
